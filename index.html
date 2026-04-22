@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Amazon Konveksi Bandung - Jasa Konveksi Profesional</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  background: #000;
+  font-family: sans-serif;
+}
+
+/* GLASS */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* HERO (GANTI GAMBAR NANTI) */
+.hero {
+  background: url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80') center/cover;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.65);
+}
+
+/* ANIMASI */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s;
+}
+.fade-up.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HOVER */
+.hover-zoom:hover img {
+  transform: scale(1.1);
+}
+
+img {
+  transition: 0.6s;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- NAVBAR -->
+<header class="fixed w-full z-50 glass px-6 py-4 flex justify-between items-center">
+  <h1 class="text-lg tracking-widest">AMAZON KONVEKSI</h1>
+
+  <nav class="space-x-6 text-sm text-gray-300">
+    <a href="#">Home</a>
+    <a href="#about">Tentang</a>
+    <a href="#gallery">Portfolio</a>
+    <a href="#builder">Order</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero h-screen flex items-center justify-center text-center">
+  <div class="overlay absolute inset-0"></div>
+
+  <div class="relative z-10 max-w-2xl px-6">
+    <h1 class="text-5xl md:text-6xl font-light fade-up">
+      Jasa Konveksi Bandung Berkualitas
+    </h1>
+
+    <p class="text-gray-300 mt-4 fade-up">
+      Amazon Konveksi Bandung melayani pembuatan kaos, hoodie, jersey, dan seragam dengan kualitas premium & harga terjangkau
+    </p>
+
+    <a href="#builder" class="inline-block mt-8 px-8 py-3 bg-white text-black rounded-full">
+      Mulai Order
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-6 max-w-5xl mx-auto text-center">
+  <h2 class="text-3xl mb-6 fade-up">Tentang Amazon Konveksi</h2>
+
+  <p class="text-gray-400 fade-up">
+    Kami adalah jasa konveksi terpercaya di Bandung yang fokus pada kualitas jahitan,
+    bahan premium, dan layanan custom design. Cocok untuk brand clothing, komunitas, hingga kebutuhan perusahaan.
+  </p>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-20 px-6 max-w-6xl mx-auto">
+
+  <h2 class="text-3xl text-center mb-12 fade-up">Hasil Produksi Kami</h2>
+
+  <div class="grid md:grid-cols-2 gap-6">
+
+    <div class="overflow-hidden rounded-xl hover-zoom fade-up">
+      <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80" class="w-full h-full object-cover">
+    </div>
+
+    <div class="overflow-hidden rounded-xl hover-zoom fade-up">
+      <img src="https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80" class="w-full h-full object-cover">
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-20 px-6 max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+
+  <div class="glass p-6 rounded-xl fade-up">
+    <h3 class="text-xl mb-2">Bahan Premium</h3>
+    <p class="text-gray-400 text-sm">Cotton combed, fleece, dan bahan berkualitas lainnya</p>
+  </div>
+
+  <div class="glass p-6 rounded-xl fade-up">
+    <h3 class="text-xl mb-2">Custom Design</h3>
+    <p class="text-gray-400 text-sm">Bisa desain sendiri atau dibantu tim profesional</p>
+  </div>
+
+  <div class="glass p-6 rounded-xl fade-up">
+    <h3 class="text-xl mb-2">Produksi Massal</h3>
+    <p class="text-gray-400 text-sm">Cocok untuk brand, komunitas, event, dan perusahaan</p>
+  </div>
+
+</section>
+
+<!-- ORDER BUILDER -->
+<section id="builder" class="py-24 px-6">
+
+  <div class="max-w-xl mx-auto glass p-10 rounded-2xl fade-up">
+
+    <h2 class="text-2xl text-center mb-6">Form Order Cepat</h2>
+
+    <select id="type" class="w-full p-3 bg-black border border-gray-700 rounded mb-4">
+      <option value="">Pilih Produk</option>
+      <option>Kaos</option>
+      <option>Hoodie</option>
+      <option>Jersey</option>
+      <option>Seragam</option>
+    </select>
+
+    <select id="style" class="w-full p-3 bg-black border border-gray-700 rounded mb-4">
+      <option value="">Model</option>
+      <option>Oversize</option>
+      <option>Regular Fit</option>
+      <option>Streetwear</option>
+      <option>Formal</option>
+    </select>
+
+    <select id="color" class="w-full p-3 bg-black border border-gray-700 rounded mb-4">
+      <option value="">Warna</option>
+      <option>Hitam</option>
+      <option>Putih</option>
+      <option>Navy</option>
+      <option>Army</option>
+    </select>
+
+    <button onclick="generate()" class="w-full bg-white text-black py-3 rounded">
+      Generate Pesanan
+    </button>
+
+    <div id="result" class="text-center mt-6 text-lg"></div>
+
+    <a id="wa" class="hidden block mt-4 bg-green-500 text-center py-3 rounded">
+      Order via WhatsApp
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CTA -->
+<section class="py-20 text-center">
+  <h2 class="text-3xl mb-4 fade-up">Butuh Konveksi Berkualitas?</h2>
+  <p class="text-gray-400 fade-up">Konsultasikan kebutuhan kamu sekarang juga</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 text-center text-gray-500 border-t border-gray-800">
+  © 2026 Amazon Konveksi Bandung
+</footer>
+
+<script>
+function generate(){
+  let type = document.getElementById("type").value;
+  let style = document.getElementById("style").value;
+  let color = document.getElementById("color").value;
+
+  if(!type || !style || !color){
+    alert("Pilih semua opsi dulu");
+    return;
+  }
+
+  let result = type + " | " + style + " | " + color;
+
+  document.getElementById("result").innerText =
+    "Pesanan: " + result;
+
+  let wa = document.getElementById("wa");
+  wa.href = "https://wa.me/628xxxxxxxxxx?text=Halo, saya mau order: " + result;
+  wa.classList.remove("hidden");
+}
+
+/* SCROLL ANIMATION */
+let items = document.querySelectorAll(".fade-up");
+
+window.addEventListener("scroll", () => {
+  items.forEach(el => {
+    let top = el.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      el.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
